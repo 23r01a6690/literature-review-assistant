@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Literature Review Assistant</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+<h1>Literature Review Assistant</h1>
+<p>Find and summarize research papers instantly</p>
+</header>
+
+<div class="search-container">
+
+<form method="POST">
+
+<input type="text" name="query" placeholder="Enter research topic">
+
+<button type="submit">Search</button>
+
+</form>
+
+</div>
+
+<div class="results-container">
+
+{% for paper in papers %}
+
+<div class="paper-card">
+
+<h2>{{paper.title}}</h2>
+
+<div class="field">
+
+<span class="label">Summary</span>
+
+<p>{{paper.summary}}</p>
+
+</div>
+<div class="field">
+
+<span class="label">Paper Link</span>
+
+<a href="{{paper.link}}" target="_blank">Open Research Paper</a>
+
+<br><br>
+
+<a href="{{paper.scholar}}" target="_blank">Search in Google Scholar</a>
+
+<br><br>
+
+<a href="{{paper.ieee}}" target="_blank">Search in IEEE</a>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>
